@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gbrenovation-nancy.fr/sitemap.xml

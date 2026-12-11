@@ -2015,3 +2015,23 @@
 }
 
 @media(max-width:860px){.ct-wa .wa-m{display:inline}}
+
+/* 12) Téléphone (v4, 11/12 soir) : PLUS DE BLANC, plus de délicatesse — plus d'or sur les icônes (Tsolak : « ça fait jeu de guerre ») */
+@media(max-width:900px){
+  .mobile-cta{background:rgba(255,255,255,.94)!important;border:1px solid rgba(21,34,60,.07)!important;box-shadow:0 10px 30px -12px rgba(21,34,60,.22)!important;padding:5px!important}
+  .mobile-cta .btn-wa{border:0!important;background:#F4F6F9!important;color:#1FA855!important}
+  .mobile-cta .btn-wa svg{width:20px;height:20px}
+  .mobile-cta .btn-navy{color:var(--navy)!important;font-weight:600!important}
+  .mobile-cta .btn-navy svg{color:var(--navy)!important;opacity:.75;width:15px;height:15px}
+  .mobile-cta .btn-brass{background:var(--navy)!important;font-weight:600!important;box-shadow:none!important}
+  .mobile-cta .btn-brass::after{content:"";display:none}
+}
+@media(max-width:860px){
+  .ct-call{background:#fff!important;color:var(--navy)!important;border:1px solid rgba(21,34,60,.12)!important;box-shadow:0 8px 22px -16px rgba(21,34,60,.35)!important;min-height:62px}
+  .ct-call .k{color:var(--muted)!important;font-weight:500!important}
+  .ct-call .k::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315223C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z'/%3E%3C/svg%3E")!important;opacity:.7}
+  .ct-call .v{color:var(--navy)!important}
+  .ct-call::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315223C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")!important;opacity:.55;width:20px!important;height:20px!important}
+  .ct-wa{border:1px solid rgba(21,34,60,.12)!important;box-shadow:0 8px 22px -16px rgba(21,34,60,.35)!important;font-weight:600!important;min-height:54px}
+  .ct-wa svg{color:#1FA855!important;width:20px!important;height:20px!important}
+}

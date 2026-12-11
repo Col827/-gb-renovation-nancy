@@ -95,14 +95,19 @@
 
   // Haut de page : les photos de chantiers changent toutes les 6 s
   (function(){
-    var sl=document.querySelectorAll('.hx-slide'), dots=document.querySelectorAll('.hx-dots button'), k=0, t;
+    var sl=document.querySelectorAll('.hx-slide'), k=0, t;
     if(sl.length<2) return;
+    // Téléphone : copie des flèches + barre de progression posée sur la photo (sur ordinateur elles sont à droite du texte)
+    var ctrl=document.querySelector('.hx-ctrl'), media=document.querySelector('.hx-media');
+    if(ctrl&&media&&!media.querySelector('.hx-ctrl')){ var c2=ctrl.cloneNode(true); c2.classList.add('hx-ctrl-m'); c2.removeAttribute('id'); media.appendChild(c2); }
+    var groups=[].slice.call(document.querySelectorAll('.hx-dots')).map(function(g){return g.querySelectorAll('button');}), dots=groups[0]||[];
+    function setDot(i,on){ groups.forEach(function(g){ g[i]&&g[i].classList.toggle('on',on); }); }
     // les photos 2-4 ne se téléchargent qu'après l'affichage complet de la page (accueil plus rapide sur téléphone)
     function charge(){ document.querySelectorAll('.hx-slide img[data-src]').forEach(function(i){ i.src=i.getAttribute('data-src'); i.removeAttribute('data-src'); }); }
     if(document.readyState==='complete') setTimeout(charge,1500); else addEventListener('load',function(){ setTimeout(charge,1500); });
-    function go(n){ charge(); sl[k].classList.remove('on'); dots[k]&&dots[k].classList.remove('on'); k=(n+sl.length)%sl.length; sl[k].classList.add('on'); dots[k]&&dots[k].classList.add('on'); }
+    function go(n){ charge(); sl[k].classList.remove('on'); setDot(k,false); k=(n+sl.length)%sl.length; sl[k].classList.add('on'); setDot(k,true); }
     function run(){ clearInterval(t); if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ t=setInterval(function(){go(k+1);},6000); } }
-    dots.forEach(function(d,i){ d.addEventListener('click',function(){ go(i); run(); }); });
+    groups.forEach(function(g){ [].forEach.call(g,function(d,i){ d.addEventListener('click',function(){ go(i); run(); }); }); });
     document.querySelectorAll('.hx-arr').forEach(function(a){ a.addEventListener('click',function(){ go(k+(+a.getAttribute('data-d'))); run(); }); });
     run();
   })();

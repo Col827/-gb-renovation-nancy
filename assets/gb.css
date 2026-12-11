@@ -1865,3 +1865,111 @@
   .brand-txt small{color:#7A6234}
   @media(max-width:860px){.ba2 .bam-row{overflow-x:hidden}} /* défilement par flèches + auto (le doigt sert à la poignée) ; corrige la mesure Google LCP */
   @media(min-width:861px){.hx-pills{flex-wrap:nowrap;width:max-content;max-width:100%}.hx-pills span{white-space:nowrap;padding:0 11px;font-size:.8rem}}
+
+/* ===================== RETOURS TSOLAK 11/12 (après-midi) ===================== */
+
+/* 1) Diaporama du haut : flèches + barre de progression aussi sur téléphone (posées sur la photo) */
+.hx-ctrl-m{display:none}
+@media(max-width:860px){
+  .hx-ctrl-m{display:flex;position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%);gap:10px}
+  .hx-ctrl-m .hx-arr{width:34px;height:34px;background:rgba(16,26,46,.35);border-color:rgba(255,255,255,.55)}
+  .hx-ctrl-m .hx-arr svg{width:15px;height:15px}
+  .hx-ctrl-m .hx-dots{gap:6px}
+  .hx-ctrl-m .hx-dots button{width:16px}
+  .hx-ctrl-m .hx-dots button.on{width:30px}
+  .hx-media::after{content:"";position:absolute;left:0;right:0;top:auto!important;bottom:0;height:42%!important;width:auto!important;background:linear-gradient(0deg,rgba(10,18,34,.55),transparent);pointer-events:none;z-index:1}
+  .hx-slide figcaption{bottom:56px!important;right:14px;left:auto;z-index:2;font-size:.78rem}
+}
+
+/* 2) Avis clients : fond bleu nuit profond avec photo de chantier en filigrane + halo doré (plus « fade ») */
+.rv-sec{background:#0F1A2E;color:#fff;isolation:isolate}
+.rv-sec::before{content:"";position:absolute;inset:0;height:auto;z-index:-2;background:url("/assets/hero-cuisine-anthracite.jpg") center 40%/cover no-repeat;opacity:.16;filter:grayscale(.4)}
+.rv-sec::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 55% at 88% 0%,rgba(201,172,110,.28),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(46,78,140,.45),transparent 70%),linear-gradient(180deg,rgba(15,26,46,.55),rgba(15,26,46,.92))}
+.rv-sec .kick{color:var(--brass-lite)}
+.rv-sec h2{color:#fff}
+.rv-sec h2 em{color:var(--brass-lite)}
+.rv-sec .rv{box-shadow:0 24px 50px -24px rgba(0,0,0,.65);border-color:transparent}
+.rv-sec .rv-score{background:rgba(255,255,255,.08);border:1px solid rgba(201,172,110,.45);backdrop-filter:blur(8px);color:#fff}
+.rv-sec .rv-score b{color:#fff}
+.rv-sec .rv-score small{color:rgba(255,255,255,.7)}
+.rv-sec .rv-score u{color:var(--brass-lite)}
+.rv-sec .rv-nav .ba2-ar{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45);color:#fff}
+.rv-sec .rv-nav .ba2-dots i,.rv-sec .ba2-dots i{background:rgba(255,255,255,.35)}
+.rv-sec .ba2-dots i.on{background:var(--brass-lite)}
+
+/* 3) Carte « paiement en 3 fois » : une vraie frise 30 / 30 / 40 au lieu du gros chiffre brut */
+.egc-kick{display:block;font-size:.95rem;font-weight:600;color:var(--brass-lite)}
+.egc .egc-pay-t{display:block;font-family:var(--ff-n,var(--ff-d));font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.08;letter-spacing:-.02em;margin:4px 0 14px}
+.egc-pay{list-style:none;margin:0 0 12px;padding:0;display:flex;gap:4px}
+.egc-pay li{flex:var(--w) 1 0;min-width:0}
+.egc-pay li::before{content:"";display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.35);margin-bottom:8px}
+.egc-pay li:last-child::before{background:var(--brass-lite)}
+.egc-pay em{display:block;font-style:normal;font-family:var(--ff-n,var(--ff-d));font-weight:700;font-size:1.25rem;line-height:1;color:#fff}
+.egc-pay span{display:block;margin-top:3px;font-size:.74rem;line-height:1.25;color:rgba(255,255,255,.82)}
+@media(max-width:860px){.egc .egc-pay-t{font-size:1.55rem}.egc-pay em{font-size:1.1rem}.egc-pay span{font-size:.7rem}}
+
+/* 4) « Un seul artisan, 6 métiers » : bande bleu nuit en dégradé, gros titre, logo coupé au bord */
+.presta-trades.pt2{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;gap:28px 48px;align-items:center;max-width:none;text-align:left;
+  padding:clamp(28px,4vw,48px) clamp(24px,4vw,56px);border:0;border-radius:24px;color:#fff;font-size:1rem;
+  background:radial-gradient(70% 90% at 100% 0%,rgba(201,172,110,.30),transparent 60%),linear-gradient(125deg,#15223C 0%,#22375F 100%);box-shadow:0 30px 60px -30px rgba(16,26,46,.55)}
+.pt2-logo{position:absolute;right:-70px;bottom:-60px;width:260px;height:auto;opacity:.07;pointer-events:none}
+.pt2-h{margin:0;font-family:var(--ff-n,var(--ff-d));font-weight:700;font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.02;letter-spacing:-.035em;color:#fff}
+.pt2-h em{font-style:normal;color:var(--brass-lite)}
+.pt2-p{margin:14px 0 0;color:rgba(255,255,255,.82);font-size:1.02rem;line-height:1.55;max-width:46ch}
+.pt2-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.pt2-list li{display:flex;align-items:center;gap:10px;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.14);font-weight:600;font-size:1.02rem;color:#fff}
+.pt2-list li:nth-last-child(-n+2){border-bottom:0}
+.pt2-list svg{width:18px;height:18px;flex:none;color:var(--brass-lite)}
+@media(max-width:860px){
+  .presta-trades.pt2{grid-template-columns:1fr;gap:18px;padding:26px 20px;border-radius:20px;margin-bottom:26px}
+  .pt2-h{font-size:2.15rem}
+  .pt2-p{font-size:.92rem;margin-top:10px}
+  .pt2-list li{font-size:.9rem;padding:11px 2px;gap:8px}
+  .pt2-logo{width:190px;right:-60px;bottom:auto;top:-30px}
+}
+
+/* 5) Réalisations sur téléphone : on comprend qu'il faut toucher la photo (loupe sur chaque vignette + consigne visible) */
+@media(max-width:860px){
+  .pl-hint{display:flex!important;align-items:center;gap:10px;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:#F6F1E7;color:var(--navy);font-size:.9rem}
+  .pl-hint svg{flex:none;color:var(--brass);animation:plTap 1.8s ease-in-out infinite}
+  .pl-hint b{color:var(--brass)}
+  @keyframes plTap{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .pl-rows li::after{display:block!important;content:"";position:absolute;left:84px;top:50%;margin-top:6px;width:26px;height:26px;border-radius:50%;
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315223C' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/15px no-repeat;
+    box-shadow:0 4px 10px rgba(16,26,46,.3)}
+  .pl-rows li:first-child::after{animation:plPulse 2.2s ease-in-out infinite}
+  @keyframes plPulse{0%,100%{box-shadow:0 4px 10px rgba(16,26,46,.3),0 0 0 0 rgba(201,172,110,.6)}50%{box-shadow:0 4px 10px rgba(16,26,46,.3),0 0 0 7px rgba(201,172,110,0)}}
+  @media(prefers-reduced-motion:reduce){.pl-hint svg,.pl-rows li:first-child::after{animation:none}}
+}
+
+/* 6) Contact sur téléphone : boutons Appeler / WhatsApp plus élégants (dégradé, icône dorée, pas de vert criard) */
+@media(max-width:860px){
+  .ct-quick{display:grid!important;grid-template-columns:1fr auto;gap:10px}
+  .ct-call{position:relative;padding:14px 16px 14px 64px;border-radius:18px;background:linear-gradient(135deg,#15223C 0%,#2A4478 100%);box-shadow:0 16px 30px -16px rgba(21,34,60,.7)}
+  .ct-call::before{content:"";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;
+    background:var(--brass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.24 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.24 1z'/%3E%3C/svg%3E") center/18px no-repeat}
+  .ct-call .k{color:var(--brass-lite)}
+  .ct-call .v{font-size:1.3rem}
+  .ct-wa{width:auto;min-width:86px;padding:10px 14px;border-radius:18px;background:#fff!important;color:var(--navy)!important;border:1.5px solid rgba(21,34,60,.18);box-shadow:0 10px 22px -14px rgba(21,34,60,.45);font-size:.82rem}
+  .ct-wa svg{color:var(--brass);width:26px;height:26px}
+}
+
+/* 7) « À vous de jouer » : carte en dégradé avec halo doré, flèche double animée (plus de rond doré) */
+.ct-go{position:relative;overflow:hidden;background:radial-gradient(90% 140% at 100% 0%,rgba(201,172,110,.38),transparent 58%),linear-gradient(130deg,#15223C 0%,#2A4478 100%);border-radius:20px;padding:18px 22px;box-shadow:0 18px 34px -18px rgba(21,34,60,.7)}
+.ct-go-a{width:auto;height:auto;border-radius:0;background:none;color:var(--brass-lite);animation:ctGo2 1.5s ease-in-out infinite}
+.ct-go-a svg{width:30px;height:30px}
+@keyframes ctGo2{0%,100%{transform:translateY(-3px);opacity:.7}50%{transform:translateY(4px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.ct-go-a{animation:none}}
+
+/* 8) Téléphone : plus de barre collée en bas ; Appeler + Devis gratuit dans l'en-tête qui reste visible en haut */
+.nav-call{display:none}
+@media(max-width:900px){
+  .mobile-cta{display:none!important}
+  body{padding-bottom:0!important}
+  .nav-cta{gap:8px}
+  .nav-call{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:var(--navy);border:1.5px solid rgba(21,34,60,.22);background:#fff}
+  .nav-cta .btn{display:inline-flex!important;padding:11px 16px;font-size:.88rem;border-radius:999px}
+}
+@media(max-width:380px){.nav-cta .btn{padding:10px 12px;font-size:.82rem}.brand small{display:none}}
+@media(min-width:861px){.ct-wa{color:var(--navy)!important;border-bottom-color:var(--brass)!important}.ct-wa svg{color:var(--brass)}}

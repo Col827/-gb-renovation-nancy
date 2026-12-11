@@ -260,3 +260,5 @@
   var v=lire(); if(v==='oui') charger(); else if(v===null){ var go=function(){ ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ removeEventListener(e,go); }); setTimeout(bandeau, 600); }; ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ addEventListener(e,go,{passive:true,once:true}); }); }
   document.addEventListener('click',function(e){ if(e.target.closest('[data-cookies]')){ e.preventDefault(); try{localStorage.removeItem(K);}catch(_){} bandeau(); } });
 })();
+/* « À vous de jouer ! » disparaît dès que le visiteur a choisi ses travaux */
+document.addEventListener('change',function(e){ if(e.target.closest && e.target.closest('#devisForm')){ var g=document.querySelector('.ct-go'); if(g) g.style.display='none'; } });

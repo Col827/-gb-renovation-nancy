@@ -1793,3 +1793,30 @@
     .ba2 .bam-s figcaption small{display:none}
   }
   .bam-s img[src*="combles"]{object-position:50% 90%}
+  /* v5 : photos EN ENTIER — chaque carte garde la forme de sa photo (pas de recadrage), lignes de même hauteur */
+  .ba2 .bam-row{display:flex;flex-wrap:wrap;gap:22px}
+  .ba2 .ba2-card.bam{flex:var(--ar) 1 0;min-width:0}
+  .ba2 .bam-row .ba2-card.bam:nth-child(1),.ba2 .bam-row .ba2-card.bam:nth-child(2){margin-bottom:0}
+  .ba2 .bam-s{aspect-ratio:var(--ar)}
+  .bam-s img[src*="combles"]{object-position:50% 50%}
+  .bam-s .ba-lab{top:16px;font-size:.72rem;padding:9px 18px}
+  .bam-s .lab-before{left:16px}.bam-s .lab-after{right:16px}
+  .bam-row::after{content:"";flex-basis:100%;order:1;height:0}
+  .bam-row>.bam:nth-child(n+3){order:2}
+  @media(max-width:860px){
+    .ba2 .bam-row{flex-wrap:nowrap;align-items:flex-start}
+    .ba2 .ba2-card.bam{flex:0 0 86%}
+    .bam-row::after{display:none}
+    .ba2 .bam-s{aspect-ratio:var(--ar)}
+    .ba2 .ba2-card.bam[style*="0.75"]{flex-basis:62%}
+    .bam-s .ba-lab{top:10px;font-size:.62rem;padding:6px 12px}
+  }
+  /* 11/12 : « À vous de jouer ! » juste au-dessus du formulaire (ordinateur ET téléphone) */
+  .ct-go{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px;padding:16px 20px;border-radius:16px;background:var(--navy);color:#fff;box-shadow:0 12px 28px rgba(21,34,60,.18)}
+  .ct-go-t{font-size:1rem;line-height:1.45;color:rgba(255,255,255,.88)}
+  .ct-go-t b{display:block;font-size:1.3rem;color:var(--brass-lite);letter-spacing:-.01em;margin-bottom:2px}
+  .ct-go-a{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--brass);color:#fff;animation:ctGo 1.6s ease-in-out infinite}
+  @keyframes ctGo{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  @media(prefers-reduced-motion:reduce){.ct-go-a{animation:none}}
+  @media(max-width:860px){.ct-go{padding:14px 16px}.ct-go-t{font-size:.92rem}.ct-go-t b{font-size:1.15rem}.ct-go-a{width:40px;height:40px}}
+  .form-card .ct-go{margin:0 0 22px}

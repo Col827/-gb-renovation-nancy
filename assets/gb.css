@@ -2035,3 +2035,6 @@
   .ct-wa{border:1px solid rgba(21,34,60,.12)!important;box-shadow:0 8px 22px -16px rgba(21,34,60,.35)!important;font-weight:600!important;min-height:54px}
   .ct-wa svg{color:#1FA855!important;width:20px!important;height:20px!important}
 }
+
+/* 13) Audit 11/12 : sur téléphone, le grand blason décoratif à droite des titres était coupé et passait sous le texte → masqué */
+@media(max-width:700px){.ip-side-logo{display:none!important}}

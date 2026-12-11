@@ -162,6 +162,22 @@
     if('IntersectionObserver' in window) new IntersectionObserver(function(e){ visible=e[0].isIntersecting; }).observe(row); else visible=true;
     if(!calm) timer=setInterval(function(){ if(mq.matches && visible && !document.hidden && Date.now()>pauseUntil) go(cur+1); },4000);
   })();
+  // Engagements (téléphone) : défilement automatique 5 s + flèches + points
+  (function(){
+    var row=document.querySelector('.egc-row'); if(!row) return;
+    var c=row.children, dots=document.querySelectorAll('.egc-dots i'), mq=window.matchMedia('(max-width:860px)'),
+        calm=window.matchMedia('(prefers-reduced-motion:reduce)').matches, cur=0, pauseUntil=0, visible=false;
+    function step(){ return c.length>1 ? c[1].offsetLeft-c[0].offsetLeft : row.clientWidth; }
+    function mark(i){ cur=i; dots.forEach(function(o,k){ o.classList.toggle('on',k===i); }); }
+    function go(i){ i=(i+c.length)%c.length; row.scrollTo({left:c[i].offsetLeft-c[0].offsetLeft,behavior:'smooth'}); mark(i); }
+    row.addEventListener('scroll',function(){ var i=Math.round(row.scrollLeft/step()); if(row.scrollLeft+row.clientWidth>=row.scrollWidth-4) i=c.length-1; mark(Math.min(i,c.length-1)); },{passive:true});
+    function hold(){ pauseUntil=Date.now()+9000; }
+    document.querySelector('.egc-prev').addEventListener('click',function(){ hold(); go(cur-1); });
+    document.querySelector('.egc-next').addEventListener('click',function(){ hold(); go(cur+1); });
+    row.addEventListener('touchstart',hold,{passive:true});
+    if('IntersectionObserver' in window) new IntersectionObserver(function(e){ visible=e[0].isIntersecting; }).observe(row); else visible=true;
+    if(!calm) setInterval(function(){ if(mq.matches && visible && !document.hidden && Date.now()>pauseUntil) go(cur+1); },5000);
+  })();
   // Avis : « Lire la suite » + défilement automatique sur téléphone (6 s, flèches, points)
   (function(){
     var row=document.querySelector('.rv-row'); if(!row) return;
@@ -245,9 +261,9 @@
   function bandeau(){
     if(document.querySelector('.ck')) return;
     var d=document.createElement('div'); d.className='ck'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Choix des cookies');
-    d.innerHTML='<p>On peut compter les visites du site (Google Analytics, anonyme) pour l’améliorer ?</p><div class="ck-b"><button type="button" data-ck="non">Refuser</button><button type="button" data-ck="oui">Accepter</button></div>';
+    d.innerHTML='<div class="ck-h"><img src="/assets/emblem.png" alt="" width="34" height="40"><b>Votre vie privée</b><button type="button" class="ck-x" data-ck="non">Continuer sans accepter</button></div><p><span class="ck-l">Avec votre accord, nous mesurons les visites (Google Analytics, statistiques anonymes) pour améliorer le site. Aucune publicité. Vous pouvez changer d’avis à tout moment dans les </span><span class="ck-s">Statistiques de visite anonymes, seulement si vous acceptez. Détails dans les </span><a href="#legal" data-ck-legal>mentions légales</a>.</p><div class="ck-b"><button type="button" data-ck="non">Refuser</button><button type="button" data-ck="oui">Accepter</button></div>';
     document.body.appendChild(d);
-    d.addEventListener('click',function(e){ var b=e.target.closest('[data-ck]'); if(!b) return; var v=b.getAttribute('data-ck'); ecrire(v); d.remove(); if(v==='oui') charger(); });
+    d.addEventListener('click',function(e){ var l=e.target.closest('[data-ck-legal]'); if(l){ e.preventDefault(); var g=document.getElementById('legal'); if(g){ g.open=true; g.scrollIntoView({behavior:'smooth',block:'start'}); } return; } var b=e.target.closest('[data-ck]'); if(!b) return; var v=b.getAttribute('data-ck'); ecrire(v); d.remove(); if(v==='oui') charger(); });
   }
   var v=lire(); if(v==='oui') charger(); else if(v===null){ var go=function(){ ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ removeEventListener(e,go); }); setTimeout(bandeau, 600); }; ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ addEventListener(e,go,{passive:true,once:true}); }); }
   document.addEventListener('click',function(e){ if(e.target.closest('[data-cookies]')){ e.preventDefault(); try{localStorage.removeItem(K);}catch(_){} bandeau(); } });

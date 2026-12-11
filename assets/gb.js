@@ -261,7 +261,7 @@
   function bandeau(){
     if(document.querySelector('.ck')) return;
     var d=document.createElement('div'); d.className='ck'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Choix des cookies');
-    d.innerHTML='<div class="ck-h"><img src="/assets/emblem.png" alt="" width="34" height="40"><b>Votre vie privée</b><button type="button" class="ck-x" data-ck="non">Continuer sans accepter</button></div><p><span class="ck-l">Avec votre accord, nous mesurons les visites (Google Analytics, statistiques anonymes) pour améliorer le site. Aucune publicité. Vous pouvez changer d’avis à tout moment dans les </span><span class="ck-s">Statistiques de visite anonymes, seulement si vous acceptez. Détails dans les </span><a href="#legal" data-ck-legal>mentions légales</a>.</p><div class="ck-b"><button type="button" data-ck="non">Refuser</button><button type="button" data-ck="oui">Accepter</button></div>';
+    d.innerHTML='<div class="ck-h"><img src="/assets/emblem.png" alt="" width="34" height="40"><b>Votre vie privée</b></div><p>Nous utilisons des cookies pour améliorer notre site et aider notre entreprise. Détails dans les <a href="#legal" data-ck-legal>mentions légales</a>.</p><div class="ck-b"><button type="button" data-ck="non">Refuser</button><button type="button" data-ck="oui">Accepter</button></div>';
     document.body.appendChild(d);
     d.addEventListener('click',function(e){ var l=e.target.closest('[data-ck-legal]'); if(l){ e.preventDefault(); var g=document.getElementById('legal'); if(g){ g.open=true; g.scrollIntoView({behavior:'smooth',block:'start'}); } return; } var b=e.target.closest('[data-ck]'); if(!b) return; var v=b.getAttribute('data-ck'); ecrire(v); d.remove(); if(v==='oui') charger(); });
   }

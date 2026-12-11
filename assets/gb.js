@@ -8,25 +8,17 @@
     els.forEach(function(e){io.observe(e)});
   })();
 
-  // Avant/après glissant (épicerie)
-  (function(){
-    var s=document.getElementById('epSlider');
-    if(!s) return;
-    var before=s.querySelector('.ba-img-before');
-    var handle=document.getElementById('epHandle');
-    var drag=false;
-    function setPos(x){
-      var r=s.getBoundingClientRect();
-      var p=(x-r.left)/r.width*100;
-      p=Math.max(0,Math.min(100,p));
-      before.style.clipPath='inset(0 '+(100-p)+'% 0 0)';
-      handle.style.left=p+'%';
-    }
-    s.addEventListener('pointerdown',function(e){drag=true;s.setPointerCapture&&s.setPointerCapture(e.pointerId);setPos(e.clientX);});
-    s.addEventListener('pointermove',function(e){if(drag)setPos(e.clientX);});
+  // Avant/après glissants (épicerie + petites cartes)
+  document.querySelectorAll('.ba-slider').forEach(function(s){
+    var before=s.querySelector('.ba-img-before'), handle=s.querySelector('.ba-handle'), drag=false, sx=0, sy=0, mode=null;
+    if(!before||!handle) return;
+    var small=s.classList.contains('bam-s');
+    function setPos(x){ var r=s.getBoundingClientRect(); var p=Math.max(0,Math.min(100,(x-r.left)/r.width*100)); before.style.clipPath='inset(0 '+(100-p)+'% 0 0)'; handle.style.left=p+'%'; s.classList.add('ba-touched'); }
+    s.addEventListener('pointerdown',function(e){ drag=true; sx=e.clientX; sy=e.clientY; mode=(small&&e.pointerType==='touch')?null:'x'; if(mode==='x'){ s.setPointerCapture&&s.setPointerCapture(e.pointerId); setPos(e.clientX);} });
+    s.addEventListener('pointermove',function(e){ if(!drag) return; if(mode===null){ var dx=Math.abs(e.clientX-sx), dy=Math.abs(e.clientY-sy); if(dx<6&&dy<6) return; mode=dx>dy?'x':'y'; } if(mode==='x') setPos(e.clientX); });
     window.addEventListener('pointerup',function(){drag=false;});
     s.addEventListener('pointercancel',function(){drag=false;});
-  })();
+  });
 
   // Envoi du formulaire vers Web3Forms (e-mail à Garegin) (message de succès sans quitter la page)
   var form = document.getElementById('devisForm');

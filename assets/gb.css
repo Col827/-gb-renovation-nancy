@@ -1808,7 +1808,7 @@
     .ba2 .ba2-card.bam{flex:0 0 86%}
     .bam-row::after{display:none}
     .ba2 .bam-s{aspect-ratio:var(--ar)}
-    .ba2 .ba2-card.bam[style*="0.75"]{flex-basis:62%}
+    .ba2 .ba2-card.bam[style*="0.579"]{flex-basis:58%}
     .bam-s .ba-lab{top:10px;font-size:.62rem;padding:6px 12px}
   }
   /* 11/12 : « À vous de jouer ! » juste au-dessus du formulaire (ordinateur ET téléphone) */
@@ -1820,3 +1820,32 @@
   @media(prefers-reduced-motion:reduce){.ct-go-a{animation:none}}
   @media(max-width:860px){.ct-go{padding:14px 16px}.ct-go-t{font-size:.92rem}.ct-go-t b{font-size:1.15rem}.ct-go-a{width:40px;height:40px}}
   .form-card .ct-go{margin:0 0 22px}
+  /* 11/12 : page « Nos réalisations » — photos en entier (colonnes, aucun recadrage) */
+  .rz-top{padding:clamp(40px,6vw,80px) 0 10px}
+  .rz-top h1{font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.04;letter-spacing:-.03em;color:var(--navy);margin:10px 0 14px}
+  .rz-top h1 em{display:block;font-style:normal;color:var(--brass)}
+  .rz-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .rz-chips a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(156,124,68,.45);color:var(--navy);font-weight:600;font-size:.92rem;text-decoration:none;background:#fff;transition:background .2s,color .2s}
+  .rz-chips a small{color:var(--brass);font-weight:700}
+  .rz-chips a:hover{background:var(--navy);color:#fff}
+  .rz-sec{padding:clamp(34px,5vw,64px) 0 0;scroll-margin-top:90px}
+  .rz-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid rgba(156,124,68,.35)}
+  .rz-head h2{margin:0;font-size:clamp(1.5rem,2.6vw,2.2rem);color:var(--navy);letter-spacing:-.02em}
+  .rz-head h2 em{font-style:normal;color:var(--brass)}
+  .rz-head span{color:var(--muted);font-size:.88rem}
+  .rz-grid{columns:3 280px;column-gap:18px}
+  .rz-ph{position:relative;display:block;width:100%;margin:0 0 18px;padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(21,34,60,.12)}
+  .rz-ph img{display:block;width:100%;height:auto;transition:transform .5s}
+  .rz-ph:hover img{transform:scale(1.03)}
+  .rz-cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;text-align:left;color:#fff;font-weight:600;font-size:.92rem;background:linear-gradient(180deg,rgba(16,26,46,0),rgba(16,26,46,.75))}
+  .rz-case-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+  .rz-case{display:block;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(21,34,60,.10);text-decoration:none}
+  .rz-case img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .rz-case span{display:block;padding:14px 16px}
+  .rz-case b{display:block;color:var(--navy)}
+  .rz-case small{color:var(--muted)}
+  .rz-cases{padding-bottom:clamp(40px,6vw,80px)}
+  @media(max-width:860px){.rz-grid{columns:2 150px;column-gap:10px}.rz-ph{margin-bottom:10px;border-radius:12px}.rz-cap{font-size:.75rem;padding:26px 10px 8px}.rz-head span{display:none}.rz-chips a{padding:8px 12px;font-size:.85rem}}
+  /* bouton « Voir toutes nos réalisations » sous les avant/après de l'accueil */
+  .bam-more{display:flex;justify-content:center;margin-top:clamp(26px,3vw,40px)}
+  .rz-grid .rz-ph img{aspect-ratio:auto;height:auto;object-fit:initial}.rz-grid .rz-ph{margin:0 0 18px}@media(max-width:860px){.rz-grid .rz-ph{margin:0 0 10px}}

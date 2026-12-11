@@ -267,3 +267,12 @@
 })();
 /* « À vous de jouer ! » disparaît dès que le visiteur a choisi ses travaux */
 document.addEventListener('change',function(e){ if(e.target.closest && e.target.closest('#devisForm')){ var g=document.querySelector('.ct-go'); if(g) g.style.display='none'; } });
+
+// Téléphone : la pilule « Appeler / Devis » apparaît après la photo du haut, et se cache quand le formulaire ou le bas de page est à l'écran
+(function(){
+  var bar=document.querySelector('.mobile-cta'); if(!bar) return;
+  var hide=0, zones=document.querySelectorAll('#contact .ct-form-wrap, footer');
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target._v=e.isIntersecting; }); hide=[].some.call(zones,function(z){return z._v;}); upd(); },{threshold:0.05}); zones.forEach(function(z){io.observe(z);}); }
+  function upd(){ bar.classList.toggle('on', window.scrollY>Math.min(420,window.innerHeight*.5) && !hide); }
+  addEventListener('scroll',upd,{passive:true}); upd();
+})();

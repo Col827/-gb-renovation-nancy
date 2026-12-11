@@ -1979,7 +1979,8 @@
   .mobile-cta a:active{transform:scale(.96)}
   .nav-cta .btn{display:none!important}
 }
-@media(min-width:861px){.ct-wa{color:var(--navy)!important;border-bottom-color:var(--brass)!important}.ct-wa svg{color:var(--brass)}}
+/* ordinateur : lien WhatsApp VERT comme avant (Tsolak 11/12) */
+@media(min-width:861px){.ct-wa{white-space:nowrap}.ct-wa .wa-m{display:none}}
 
 /* 9) Contact sur téléphone (v3, 11/12) : 2 grands boutons « pilule » l'un sous l'autre */
 @media(max-width:860px){
@@ -2012,3 +2013,5 @@
   .ct-call .k{display:flex!important;align-items:center;gap:7px;font-size:.8rem;letter-spacing:.02em}
   .ct-call .k::before{content:"";width:15px;height:15px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9AC6E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z'/%3E%3C/svg%3E") center/contain no-repeat}
 }
+
+@media(max-width:860px){.ct-wa .wa-m{display:inline}}

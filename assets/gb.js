@@ -224,14 +224,14 @@
   var f=document.getElementById('devisForm'); if(!f||!f.querySelector('.fs-step')) return;
   var card=f.closest('.form-card'); card.classList.add('js-steps');
   var steps=[].slice.call(f.querySelectorAll('.fs-step')), cnt=document.getElementById('fsCount'), bar=document.getElementById('fsBar');
-  function go(n){
+  function go(n,init){
     steps.forEach(function(s){s.classList.toggle('on',+s.dataset.step===n);});
     if(cnt) cnt.textContent='Étape '+n+' sur 3';
     if(bar) bar.style.width=(n/3*100)+'%';
-    var top=card.getBoundingClientRect().top; if(top<0||top>window.innerHeight*.6) card.scrollIntoView({behavior:'smooth',block:'start'});
+    var top=card.getBoundingClientRect().top; if(!init && (top<0||top>window.innerHeight*.6)) card.scrollIntoView({behavior:'smooth',block:'start'});
     if(n===3){var nom=document.getElementById('nom'); if(nom&&window.innerWidth>860) setTimeout(function(){nom.focus({preventScroll:true});},320);}
   }
-  go(1);
+  go(1,true); /* au chargement : NE PAS faire défiler la page jusqu'au formulaire */
   f.querySelectorAll('input[name=type_projet]').forEach(function(r){r.addEventListener('change',function(){setTimeout(function(){go(2);},220);});});
   f.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go);});});
   f.addEventListener('invalid',function(e){var s=e.target.closest('.fs-step'); if(s&&!s.classList.contains('on')) go(+s.dataset.step);},true);

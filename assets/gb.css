@@ -2038,3 +2038,34 @@
 
 /* 13) Audit 11/12 : sur téléphone, le grand blason décoratif à droite des titres était coupé et passait sous le texte → masqué */
 @media(max-width:700px){.ip-side-logo{display:none!important}}
+
+/* ===== 12/12 — Audit téléphone : marge à droite, cartes alignées, police des légendes ===== */
+.ip-ph,.rz-ph{font-family:inherit}
+.pl-prix{margin:26px 0 0;text-align:center}
+.pl-prix a{font-weight:700;color:var(--brass);padding:12px 0;display:inline-block}
+@media(max-width:860px){
+  .ip-inc-in,.ip-local-in,.ip-story-in{padding-right:max(22px,env(safe-area-inset-right,0px))}
+  .ip-cards{scroll-padding-inline:22px}
+}
+
+/* 13/12 (Tsolak) : avant/après ENTIERS, ni coupés ni zoomés */
+.ba-duo{display:flex;gap:12px;align-items:flex-start}
+.ba-duo figure{flex:var(--ar) 1 0;min-width:0;margin:0;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.ba-duo img{display:block;width:100%;height:auto}
+.ba-duo .ba-lab{top:14px}.ba-duo .lab-before{left:14px}.ba-duo .lab-after{right:14px}
+.ba2 .bam-row.bam-grid::after{display:none}
+.ba2 .bam-grid .bam-full{flex:initial;order:0;margin:0;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px rgba(21,34,60,.10)}
+.ba2 .bam-grid .bam-full img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;display:block}
+.ba2 .bam-grid .bam-full figcaption{position:static;display:flex;align-items:center;gap:14px;padding:16px 20px;background:#fff}
+.ba2 .bam-grid .bam-full figcaption b{color:var(--navy)}
+.ba2 .bam-grid .bam-full figcaption small{display:block;color:var(--muted)}
+.ba2 .bam-grid .bam-full .ba2-n{-webkit-text-stroke:1px var(--brass)}
+@media(min-width:861px){.ba2 .bam-row.bam-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}}
+@media(max-width:860px){.ba2 .bam-grid .bam-full{flex:0 0 88%}.ba-duo{gap:8px}.ba-duo figure{border-radius:12px}}
+/* photos des pages : entières, légende sous la photo */
+.ip-car-row{align-items:start}
+.ip-ph img{aspect-ratio:auto;height:auto}
+.ip-ph-cap{position:static;padding:14px 20px;background:var(--navy)}
+.rz-cap{position:static;background:#fff;color:var(--navy);padding:10px 14px}
+.ip-case-in,.ip-case-in>span{min-height:460px}
+@media(max-width:860px){.ba-duo{flex-direction:column}.ba-duo figure{flex:none;width:100%}}

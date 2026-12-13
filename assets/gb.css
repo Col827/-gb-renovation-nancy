@@ -1883,7 +1883,7 @@
 
 /* 2) Avis clients : fond bleu nuit profond avec photo de chantier en filigrane + halo doré (plus « fade ») */
 .rv-sec{background:#0F1A2E;color:#fff;isolation:isolate}
-.rv-sec::before{content:"";position:absolute;inset:0;height:auto;z-index:-2;background:url("/assets/hero-cuisine-anthracite.jpg") center 40%/cover no-repeat;opacity:.16;filter:grayscale(.4)}
+.rv-sec::before{content:"";position:absolute;inset:0;height:auto;z-index:-2;background:url("/assets/fond-avis.jpg") center 40%/cover no-repeat;opacity:.16;filter:grayscale(.4)}
 .rv-sec::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(60% 55% at 88% 0%,rgba(201,172,110,.28),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(46,78,140,.45),transparent 70%),linear-gradient(180deg,rgba(15,26,46,.55),rgba(15,26,46,.92))}
 .rv-sec .kick{color:var(--brass-lite)}
@@ -2069,3 +2069,9 @@
 .rz-cap{position:static;background:#fff;color:var(--navy);padding:10px 14px}
 .ip-case-in,.ip-case-in>span{min-height:460px}
 @media(max-width:860px){.ba-duo{flex-direction:column}.ba-duo figure{flex:none;width:100%}}
+
+/* ===== 14/12 : bande photo de l'accueil = UN SEUL logo (le logo officiel des photos), posé par la page ===== */
+/* la photo de fond n'a pas de logo incrusté (elle est rognée différemment selon l'écran) ; ce logo-ci reste toujours visible */
+.cta-badge{display:none!important}
+.cta-logo-photo{position:absolute;z-index:2;top:clamp(14px,1.6vw,22px);right:clamp(16px,2vw,28px);width:auto;height:clamp(96px,8.5vw,128px);pointer-events:none}
+@media(max-width:760px){.cta-logo-photo{top:auto;bottom:96px;right:14px;height:86px}}

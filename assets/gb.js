@@ -276,3 +276,29 @@ document.addEventListener('change',function(e){ if(e.target.closest && e.target.
   function upd(){ bar.classList.toggle('on', window.scrollY>Math.min(420,window.innerHeight*.5) && !hide); }
   addEventListener('scroll',upd,{passive:true}); upd();
 })();
+
+// Menu sur téléphone (bouton « Menu », 14/12) : construit à partir des liens du menu ordinateur
+(function(){
+  var head=document.querySelector('header.nav'), links=head&&head.querySelector('.nav-links'), cta=head&&head.querySelector('.nav-cta');
+  if(!links||!cta) return;
+  var here=location.pathname.replace(/\/index\.html$/,'/');
+  function item(a,cls){ var h=a.getAttribute('href'), cur=(h===here||h===location.pathname)?' aria-current="page"':''; return '<a href="'+h+'" class="'+(cls||'')+'"'+cur+'>'+a.innerHTML+'</a>'; }
+  var trades=[].map.call(links.querySelectorAll('.nav-dd-m a'),function(a){return item(a,'mnav-t');}).join('');
+  var others=[].filter.call(links.children,function(n){return n.tagName==='A';}).map(function(a){return item(a);}).join('');
+  var devis=document.getElementById('contact')?'#contact':'/#contact';
+  var b=document.createElement('button');
+  b.type='button'; b.className='nav-burger'; b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls','mnav'); b.setAttribute('aria-label','Ouvrir le menu');
+  b.innerHTML='<span class="nb-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nb-tx">Menu</span>';
+  cta.appendChild(b);
+  var p=document.createElement('nav');
+  p.id='mnav'; p.className='mnav'; p.hidden=true; p.setAttribute('aria-label','Menu');
+  p.innerHTML='<p class="mnav-h">Nos travaux</p><div class="mnav-trades">'+trades+'</div>'+
+    '<div class="mnav-list">'+others+'</div>'+
+    '<div class="mnav-cta"><a class="btn btn-ghost-n" href="tel:+33744978595">Appeler Garegin</a><a class="btn btn-brass" href="'+devis+'">Devis gratuit</a></div>';
+  head.appendChild(p);
+  function set(open){ p.hidden=!open; b.setAttribute('aria-expanded',open?'true':'false'); b.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu'); b.querySelector('.nb-tx').textContent=open?'Fermer':'Menu'; document.documentElement.classList.toggle('mnav-open',open); }
+  b.addEventListener('click',function(){ set(p.hidden); });
+  p.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!p.hidden){ set(false); b.focus(); } });
+  addEventListener('resize',function(){ if(innerWidth>1024&&!p.hidden) set(false); });
+})();

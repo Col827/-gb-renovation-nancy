@@ -261,6 +261,7 @@
 /* ===== Cookies (CNIL) : Google Analytics chargé SEULEMENT après « Accepter » ===== */
 (function(){
   var K='gb-consent', ID='G-QQ0844TGDP', SIX_MOIS=182*24*3600*1000;
+  var CLARITY='zxl2h2gi2e'; /* identifiant du projet Microsoft Clarity (donné par Tsolak) */
   function lire(){ try{ var o=JSON.parse(localStorage.getItem(K)||'null'); if(o && Date.now()-o.t<SIX_MOIS) return o.v; }catch(e){} return null; }
   function ecrire(v){ try{ localStorage.setItem(K, JSON.stringify({v:v,t:Date.now()})); }catch(e){} }
   function charger(){
@@ -268,6 +269,11 @@
     window.dataLayer=window.dataLayer||[]; window.gtag=function(){ dataLayer.push(arguments); };
     gtag('js', new Date()); gtag('config', ID);
     var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+ID; document.head.appendChild(s);
+    /* Microsoft Clarity : chargé seulement ici (après « Accepter »), avec le signal de consentement (Consent API v2) */
+    if(CLARITY && CLARITY.indexOf('A_METTRE')<0){
+      (function(c,l,a,r,i,t,y){ c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)}; t=l.createElement(r); t.async=1; t.src='https://www.clarity.ms/tag/'+i; y=l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t,y); })(window,document,'clarity','script',CLARITY);
+      window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
+    }
   }
   function bandeau(){
     if(document.querySelector('.ck')) return;

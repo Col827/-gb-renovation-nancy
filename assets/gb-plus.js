@@ -533,6 +533,7 @@ var PLAN_SVG='<svg class="fp" viewBox="0 0 820 560" role="group" aria-label="Pla
     fd.append('budget',S.budget||'non précisé');
     ['nom','telephone','ville','email','message'].forEach(function(n){ fd.append(n,(form[n].value||'').trim()); });
     fd.append('page',location.pathname);
+    fd.append('Provenance', window.gbProvenance ? window.gbProvenance() : 'non précisée');
     var btn=$('.dv-send .btn',dv); btn.disabled=true; btn.textContent='Envoi en cours…';
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:fd})
       .then(function(r){ return r.json(); })
@@ -554,7 +555,12 @@ var PLAN_SVG='<svg class="fp" viewBox="0 0 820 560" role="group" aria-label="Pla
   });
   var qp=(location.search.match(/[?&]piece=([a-z]+)/)||[])[1];
   renderPanel(); go(1,false);
-  if(qp) openRoom(qp);
+  if(qp){ openRoom(qp);
+    /* 23/12 : le lien ?piece=… descend tout seul jusqu'à la pièce choisie (sous la barre du haut ; le bandeau des cookies reste en bas, inchangé) */
+    var allerPiece=function(){ var t=(innerWidth<900 && room(LEGACY[qp]||qp)) ? panel : card; if(!t) return;
+      var nav=$('.nav'), h=nav ? nav.getBoundingClientRect().height : 0;
+      window.scrollTo({top:Math.max(0, t.getBoundingClientRect().top + pageYOffset - h - 12), behavior:'auto'}); };
+    if(document.readyState==='complete') setTimeout(allerPiece,80); else window.addEventListener('load',function(){ setTimeout(allerPiece,80); }); }
 })();
 
 })();

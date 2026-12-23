@@ -20,12 +20,26 @@
     s.addEventListener('pointercancel',function(){drag=false;});
   });
 
+  // Provenance de la visite (23/12) : étiquette utm_source / utm_campaign des liens des vidéos, gardée pendant la visite.
+  // Le mail de demande affiche « Provenance : Facebook (vidéo : cuisine v8) », ou « non précisée » sans étiquette.
+  window.gbProvenance = function(){
+    var q = location.search, src = (q.match(/[?&]utm_source=([^&#]+)/)||[])[1], camp = (q.match(/[?&]utm_campaign=([^&#]+)/)||[])[1];
+    try{ if(src){ sessionStorage.setItem('gb_src', src); sessionStorage.setItem('gb_camp', camp||''); } else { src = sessionStorage.getItem('gb_src'); camp = sessionStorage.getItem('gb_camp'); } }catch(_){}
+    if(!src) return 'non précisée';
+    var dec = function(x){ try{ return decodeURIComponent(x.replace(/\+/g,' ')); }catch(_){ return x; } };
+    src = dec(src).toLowerCase().trim();
+    var nom = {facebook:'Facebook', fb:'Facebook', instagram:'Instagram', ig:'Instagram'}[src] || (src.charAt(0).toUpperCase() + src.slice(1));
+    return nom + (camp ? ' (vidéo : ' + dec(camp).replace(/[-_]+/g,' ').trim() + ')' : '');
+  };
+  window.gbProvenance();
+
   // Envoi du formulaire vers Web3Forms (e-mail à Garegin) (message de succès sans quitter la page)
   var form = document.getElementById('devisForm');
   if(form){
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var data = new FormData(form);
+      data.append('Provenance', window.gbProvenance());
       fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Accept':'application/json'}, body:data})
         .then(function(r){ return r.json(); })
         .then(function(j){ if(!j.success){ throw new Error(j.message); } form.style.display='none'; var t=document.querySelector('.fs-top'); if(t) t.style.display='none'; document.getElementById('formOk').style.display='flex'; if(typeof gtag==='function'){ gtag('event','generate_lead'); } })

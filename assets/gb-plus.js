@@ -219,7 +219,7 @@ var PIECE_ITEMS=[
       {id:'parquet',b:'Parquet ou stratifié flottant',u:'m²',p:15,d:12},
       {id:'carrelage',b:'Carrelage au sol',u:'m²',p:25,d:12},
       {id:'placo',b:'Placo posé contre un mur',u:'m²',p:20,d:10},
-      {id:'cloison',b:'Cloison neuve en placo',s:'Les deux faces',u:'m²',p:30,d:10},
+      {id:'cloison',b:'Cloison neuve en placo',s:'Les deux faces',u:'m²',p:35,d:10},
       {id:'prise',b:'Prise ou interrupteur à changer ou ajouter',u:'point',p:50,d:2}];
 var ROOMS=[
   {id:'salon',name:'Salon',img:'/assets/pl-salon-mini.jpg',items:PIECE_ITEMS},

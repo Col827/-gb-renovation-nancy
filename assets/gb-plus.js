@@ -626,7 +626,7 @@ var PLAN_SVG='<svg class="fp" viewBox="0 0 820 560" role="group" aria-label="Pla
       box(h,'Découvrir l\'artisan')+box('garegin-artisan-renovation-nancy.html','Tout savoir sur Garegin, et le vérifier'); },
     "Avant / après":function(h){ return '<div class="mg-ph sq"><img src="assets/aa-salle-de-bain.jpg" alt="" loading="lazy"><em>Avant en haut, après en bas</em></div>'+
       box(h,'Voir les avant / après','Les mêmes pièces, avant et après Garegin')+box('realisations.html','Toutes nos réalisations'); },
-    "Réalisations":function(h){ return box('chantier-epicerie-place-saint-epvre-nancy.html','Épicerie, place Saint-Epvre','Environ 4 semaines · local commercial')+
+    "Réalisations":function(h){ return box('chantier-epicerie-place-saint-epvre-nancy.html','Épicerie, place Saint-Epvre','Environ 2 semaines · local commercial')+
       box('chantier-cuisine-bleu-nuit-saint-max.html','Cuisine bleu nuit et îlot bois','Environ 2 semaines · Saint-Max')+
       box('chantier-salle-de-bain-baignoire-ilot-laxou.html','Salle de bain avec baignoire îlot','Environ 2 semaines · Laxou')+
       box('chantier-salle-d-eau-sous-combles-tomblaine.html','Salle d\'eau sous les combles','Environ 3 semaines · Tomblaine')+
